@@ -1,0 +1,27 @@
+import discord
+from discord.ext import commands
+import os
+
+# Koyeb-er "Environment Variable" theke Token nibe
+TOKEN = os.environ.get('TOKEN') 
+
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+
+bot = commands.Bot(command_prefix='/', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Nexus Bot {bot.user} ekhon online!')
+
+@bot.command()
+async def level(ctx):
+    embed = discord.Embed(title="📈 NEXUS LEVEL STATUS", color=0x00fbff)
+    embed.add_field(name="User", value=ctx.author.mention, inline=False)
+    embed.add_field(name="Current Level", value="⭐ 15", inline=True)
+    embed.add_field(name="Rank", value="💎 [ELITE MEMBER]", inline=True)
+    embed.set_footer(text="Keep chatting to level up!")
+    await ctx.send(embed=embed)
+
+bot.run(TOKEN)
